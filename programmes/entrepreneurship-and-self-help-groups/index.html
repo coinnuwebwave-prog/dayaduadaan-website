@@ -253,24 +253,7 @@ nav.main a{white-space:nowrap}
   <button class="btn btn-give" type="button" id="pay">Continue to payment</button>
   <p class="note">Indian donors can claim a deduction under Section 80G once our approval is issued. Foreign donations are accepted only after FCRA registration. We never sell or share donor details.</p>
 </div>
-<script>
-(function(){
- var c=document.getElementById('custom'),o=document.getElementById('outcome'),
- b=[].slice.call(document.querySelectorAll('.amt'));
- function inr(n){return '₹'+Number(n).toLocaleString('en-IN');}
- function say(v){v=Number(v); o.textContent = (!v||v<100) ? 'Enter ₹100 or more to continue.'
-   : inr(v)+' goes to the programme you choose.';}
- b.forEach(function(x){x.addEventListener('click',function(){
-   b.forEach(function(y){y.setAttribute('aria-pressed','false');});
-   x.setAttribute('aria-pressed','true'); c.value=x.dataset.amt; say(x.value=x.dataset.amt);});});
- c.addEventListener('input',function(){
-   b.forEach(function(y){y.setAttribute('aria-pressed', y.dataset.amt===c.value?'true':'false');}); say(c.value);});
- document.getElementById('pay').addEventListener('click',function(){
-   var a=Number(c.value); if(!a||a<100){c.focus();say(a);return;}
-   /* Connect Razorpay / PayU / Instamojo here. */
-   o.textContent='Payment gateway not connected yet. '+inr(a)+' · '+document.getElementById('prog').value+' · '+document.getElementById('freq').value+'.';});
-})();
-</script>
+<script src="/assets/donate.js" defer></script>
     <div class="rail-block">
       <h4>More in learning and livelihood</h4>
       <ul><li><a href="/programmes/skills-and-vocational-training/">Skills and vocational training</a></li><li><a href="/programmes/ai-and-it-training/">AI and IT training centres</a></li><li><a href="/programmes/scholarships/">Scholarships and student support</a></li><li><a href="/programmes/skill-certification-for-informal-workers/">Certifying informal workers</a></li></ul>
