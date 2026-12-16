@@ -64,7 +64,9 @@ module.exports = async function handler(req, res) {
     return send(res, 200, Object.assign(out, { subscription_id: sub.id }));
   } catch (e) {
     console.error('create-order failed:', d.frequency, e.status || '', e.message);
+    // ref is Razorpay's HTTP status only (401 = keys refused); never the keys or their message.
     return send(res, 502, {
+      ref: 'RZP-' + (e.status || 'NET'),
       error: d.frequency === 'once'
         ? 'We could not start the payment. Please try again in a few minutes.'
         : 'We could not set up a repeating donation. Please try again, or choose "Once" for now.'
