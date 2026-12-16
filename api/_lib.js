@@ -39,7 +39,13 @@ const PROGRAMMES = {
 function keys() {
   const id = (process.env.RAZORPAY_KEY_ID || '').trim();
   const secret = (process.env.RAZORPAY_KEY_SECRET || '').trim();
-  return id && secret ? { id, secret } : null;
+  if (!id || !secret) return null;
+  // Never let test keys run on the public site: donors would see a practice payment.
+  if (process.env.VERCEL_ENV === 'production' && !id.startsWith('rzp_live_')) {
+    console.error('RAZORPAY_KEY_ID in Production is not a live key');
+    return null;
+  }
+  return { id, secret };
 }
 
 function send(res, status, body) {
